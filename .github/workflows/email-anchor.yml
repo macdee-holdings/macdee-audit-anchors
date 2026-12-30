@@ -1,0 +1,32 @@
+# Emails each new audit anchor to the owner: on every push that adds an anchor file, open an
+# issue containing it. GitHub emails new issues to the repository owner (Watch: All Activity).
+# Uses only the built-in token, which can open issues but cannot change files.
+name: Email each new anchor
+
+on:
+  push:
+    branches: [main]
+    paths: ["anchors/**"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Open an issue for each new anchor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in $(git diff --name-only --diff-filter=A HEAD~1 HEAD -- anchors); do
+            env_name=$(basename "$(dirname "$f")")
+            day=$(basename "$f" .json)
+            body=$(printf 'New audit anchor in commit %s:\n\n```json\n%s\n```\n' "$GITHUB_SHA" "$(cat "$f")")
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Audit anchor $day ($env_name)" --body "$body"
+          done
