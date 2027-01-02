@@ -1,0 +1,12 @@
+{
+  "format": "macdee-anchor-v1",
+  "environment": "staging",
+  "date": "2027-01-02",
+  "first_seal_seq": "115",
+  "last_seal_seq": "130",
+  "last_hash": "bff958617b9a5688dbfc18f64b3f32ff254abdfec7654a2d654996bb51271277",
+  "rows": "130",
+  "verifier_version": "macdee-audit-v1/verifier-1",
+  "verification_result": "ok",
+  "prev_anchor_hash": "d76e6cc109cdf9c8b70e2d11528211639729ae632db3b6c4723493dd83cf94ae"
+}
